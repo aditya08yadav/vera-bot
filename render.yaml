@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: vera-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn bot:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /v1/healthz
+    envVars:
+      - key: TEAM_NAME
+        value: Aditya Yadav
+      - key: CONTACT_EMAIL
+        value: you@example.com
+      # Optional LLM polish (leave unset for fully deterministic rule-based mode):
+      # - key: LLM_PROVIDER   (anthropic | openai)
+      # - key: LLM_API_KEY
+      # - key: LLM_MODEL
